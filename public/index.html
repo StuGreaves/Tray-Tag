@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrayTag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <span class="brand-name">TrayTag</span>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Bags &amp; Trays</div>
+        <ul class="tray-list" id="tray-list"></ul>
+        <button class="add-tray-btn" id="add-tray-btn">+ New tray</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">Import from PDF</div>
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="pdf-input" accept="application/pdf" />
+          <div class="dz-icon">📄</div>
+          <p class="dz-text">Drop PDF here or click to browse</p>
+          <p class="dz-sub">Extracts contents automatically</p>
+        </div>
+        <div id="pdf-status"></div>
+        <button class="publish-btn" id="export-btn">⬆ Export for Netlify</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🗂</div>
+        <h2>No tray selected</h2>
+        <p>Select a tray from the sidebar, create a new one, or drop a PDF to import.</p>
+      </div>
+
+      <div class="editor" id="editor" style="display:none">
+        <div class="editor-header">
+          <input class="tray-name-input" id="tray-name-input" type="text" placeholder="Tray name…" />
+          <div class="editor-actions">
+            <button class="btn btn-danger-outline" id="delete-btn">Delete</button>
+            <button class="btn btn-outline" id="download-html-btn">Download HTML</button>
+            <button class="btn btn-outline" id="download-qr-btn">Download QR</button>
+            <button class="btn btn-primary" id="print-btn">Print sheet</button>
+          </div>
+        </div>
+
+        <div class="editor-body">
+          <div class="items-section">
+            <div class="items-header">
+              <span class="col-item">Item description</span>
+              <span class="col-qty">Qty</span>
+              <span class="col-exp">Expiry</span>
+              <span class="col-del"></span>
+            </div>
+            <div id="items-list"></div>
+            <button class="add-item-btn" id="add-item-btn">+ Add item</button>
+          </div>
+
+          <div class="qr-sidebar">
+            <div class="qr-label">QR Code</div>
+            <div id="qrcode"></div>
+            <p class="qr-tray-name" id="qr-tray-name"></p>
+            <p class="qr-hint">Scan to view contents</p>
+            <div id="qr-msg" class="qr-msg"></div>
+            <p class="qr-note" id="qr-note">Export to Netlify to get a permanent QR code that works anywhere without the app running.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Export Result Modal -->
+  <div class="modal-overlay" id="export-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">✓ Exported to Desktop</div>
+        <p class="modal-sub">Drag the <strong>TrayTag-Export</strong> folder to netlify.com/drop to publish</p>
+      </div>
+      <div class="modal-body">
+        <div class="netlify-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">A folder called <strong>TrayTag-Export</strong> is now on your Desktop</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">Open <strong>netlify.com/drop</strong> in your browser</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">Drag the <strong>TrayTag-Export</strong> folder onto the page</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-text">You'll get a permanent URL instantly — paste it below to generate your QR codes</div>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label>Paste your Netlify URL here</label>
+          <input type="text" id="netlify-url" placeholder="https://amazing-name-123.netlify.app" />
+          <button class="btn btn-primary" id="generate-netlify-qr" style="margin-top:10px;width:100%">Generate QR codes from this URL</button>
+        </div>
+        <div id="netlify-qr-results"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="export-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-overlay" id="import-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="import-modal-title">Review imported items</div>
+        <p class="modal-sub">Check items before adding — you can edit afterwards</p>
+      </div>
+      <div class="modal-body"><div id="import-preview"></div></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="import-cancel">Cancel</button>
+        <button class="btn btn-primary" id="import-confirm">Add as new tray</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
