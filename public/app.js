@@ -309,6 +309,8 @@ document.getElementById('export-btn').addEventListener('click', async () => {
     const result = await resp.json();
     if (!result.ok) throw new Error(result.error);
     document.getElementById('export-modal').style.display = 'flex';
+    const savedUrl = localStorage.getItem('traytag_netlify_url');
+    if (savedUrl) document.getElementById('netlify-url').value = savedUrl;
   } catch(e) {
     alert('Export failed: ' + e.message);
   }
@@ -321,6 +323,7 @@ document.getElementById('export-close').addEventListener('click', () => {
 document.getElementById('generate-netlify-qr').addEventListener('click', () => {
   const baseUrl = document.getElementById('netlify-url').value.trim().replace(/\/$/, '');
   if (!baseUrl) { alert('Please paste your Netlify URL first'); return; }
+  localStorage.setItem('traytag_netlify_url', baseUrl);
 
   const results = document.getElementById('netlify-qr-results');
   results.innerHTML = '<p style="font-size:12px;color:#555;margin-bottom:12px">Your permanent QR codes — download and print these for each bag/tray.</p>';
